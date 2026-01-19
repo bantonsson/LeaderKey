@@ -160,7 +160,7 @@ class Controller {
     switch hit {
     case .action(let action):
       if execute {
-        if let mods = modifiers, isInStickyMode(mods) {
+        if userState.isInAutoStickyMode || (modifiers != nil && isInStickyMode(modifiers!)) {
           runAction(action)
         } else {
           hide {
@@ -323,6 +323,26 @@ class Controller {
 
   private func clear() {
     userState.clear()
+  }
+
+  func handleModifierFlagsChanged(_ event: NSEvent) {
+    // Check if we're in auto-sticky mode
+    guard userState.isInAutoStickyMode else { return }
+
+    let config = Defaults[.modifierKeyConfiguration]
+    let stickyModifier: NSEvent.ModifierFlags
+
+    switch config {
+    case .controlGroupOptionSticky:
+      stickyModifier = .option
+    case .optionGroupControlSticky:
+      stickyModifier = .control
+    }
+
+    // If the sticky modifier is no longer pressed, exit auto-sticky mode
+    if !event.modifierFlags.contains(stickyModifier) {
+      userState.isInAutoStickyMode = false
+    }
   }
 
   func shouldHijackEvent(_ event: NSEvent) -> Bool {

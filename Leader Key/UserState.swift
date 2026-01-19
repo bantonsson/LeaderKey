@@ -8,6 +8,7 @@ final class UserState: ObservableObject {
   @Published var display: String?
   @Published var isShowingRefreshState: Bool
   @Published var navigationPath: [Group] = []
+  @Published var isInAutoStickyMode: Bool = false
 
   var currentGroup: Group? {
     return navigationPath.last
@@ -28,9 +29,12 @@ final class UserState: ObservableObject {
     display = nil
     navigationPath = []
     isShowingRefreshState = false
+    isInAutoStickyMode = false
   }
 
   func navigateToGroup(_ group: Group) {
     navigationPath.append(group)
+    // Enable or disable auto-sticky mode based on the group's autoSticky property
+    isInAutoStickyMode = group.autoSticky == true
   }
 }

@@ -55,6 +55,7 @@
 		6D9B9C062DBA000000000003 /* ConfigEditorShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D9B9C052DBA000000000003 /* ConfigEditorShared.swift */; };
 		73192AF63CAF425397D7C0D1 /* URLSchemeHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73192AF63CAF425397D7C0D2 /* URLSchemeHandler.swift */; };
 		878F1D3B2F16996600BAA500 /* ModifierHijackingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 878F1D3A2F16996600BAA500 /* ModifierHijackingTests.swift */; };
+		AB12CD342F16996600BAA500 /* AutoStickyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB12CD332F16996600BAA500 /* AutoStickyTests.swift */; };
 		EC5CEBC4C47B4C5DB2258813 /* URLSchemeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EC5CEBC4C47B4C5DB2258814 /* URLSchemeTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -115,6 +116,7 @@
 		6D9B9C052DBA000000000003 /* ConfigEditorShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConfigEditorShared.swift; sourceTree = "<group>"; };
 		73192AF63CAF425397D7C0D2 /* URLSchemeHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSchemeHandler.swift; sourceTree = "<group>"; };
 		878F1D3A2F16996600BAA500 /* ModifierHijackingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModifierHijackingTests.swift; sourceTree = "<group>"; };
+		AB12CD332F16996600BAA500 /* AutoStickyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoStickyTests.swift; sourceTree = "<group>"; };
 		EC5CEBC4C47B4C5DB2258814 /* URLSchemeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLSchemeTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -227,6 +229,7 @@
 			isa = PBXGroup;
 			children = (
 				878F1D3A2F16996600BAA500 /* ModifierHijackingTests.swift */,
+				AB12CD332F16996600BAA500 /* AutoStickyTests.swift */,
 				4284834B2E813212009D7EEF /* KeyboardLayoutTests.swift */,
 				42454DDC2D71CBAB004E1374 /* ConfigValidatorTests.swift */,
 				EC5CEBC4C47B4C5DB2258814 /* URLSchemeTests.swift */,
@@ -458,6 +461,7 @@
 				427C17FD2BD311B500955B98 /* UserConfigTests.swift in Sources */,
 				4284834C2E813212009D7EEF /* KeyboardLayoutTests.swift in Sources */,
 				878F1D3B2F16996600BAA500 /* ModifierHijackingTests.swift in Sources */,
+				AB12CD342F16996600BAA500 /* AutoStickyTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

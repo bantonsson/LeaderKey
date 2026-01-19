@@ -14,10 +14,25 @@ enum ConfigEditorUI {
   static func presentMoreMenu(
     anchor: NSView?,
     onDuplicate: @escaping () -> Void,
-    onDelete: @escaping () -> Void
+    onDelete: @escaping () -> Void,
+    autoStickyState: Bool? = nil,
+    onToggleAutoSticky: ((Bool) -> Void)? = nil
   ) {
     guard let anchor else { return }
     let menu = NSMenu()
+
+    // Add auto-sticky toggle if applicable
+    if let onToggleAutoSticky = onToggleAutoSticky {
+      let item = NSMenuItem(
+        title: "Auto-Sticky Mode",
+        action: #selector(MenuHandler.toggleAutoSticky),
+        keyEquivalent: ""
+      )
+      item.state = (autoStickyState == true) ? .on : .off
+      menu.addItem(item)
+      menu.addItem(NSMenuItem.separator())
+    }
+
     menu.addItem(
       withTitle: "Duplicate",
       action: #selector(MenuHandler.duplicate),
@@ -28,7 +43,11 @@ enum ConfigEditorUI {
       action: #selector(MenuHandler.delete),
       keyEquivalent: ""
     )
-    let handler = MenuHandler(onDuplicate: onDuplicate, onDelete: onDelete)
+    let handler = MenuHandler(
+      onDuplicate: onDuplicate,
+      onDelete: onDelete,
+      onToggleAutoSticky: onToggleAutoSticky
+    )
     for item in menu.items { item.target = handler }
     objc_setAssociatedObject(
       menu,
@@ -86,19 +105,22 @@ enum ConfigEditorUI {
     let onClearIcon: (() -> Void)?
     let onDuplicate: () -> Void
     let onDelete: () -> Void
+    let onToggleAutoSticky: ((Bool) -> Void)?
 
     init(
       onPickAppIcon: (() -> Void)? = nil,
       onPickSymbol: (() -> Void)? = nil,
       onClearIcon: (() -> Void)? = nil,
       onDuplicate: @escaping () -> Void,
-      onDelete: @escaping () -> Void
+      onDelete: @escaping () -> Void,
+      onToggleAutoSticky: ((Bool) -> Void)? = nil
     ) {
       self.onPickAppIcon = onPickAppIcon
       self.onPickSymbol = onPickSymbol
       self.onClearIcon = onClearIcon
       self.onDuplicate = onDuplicate
       self.onDelete = onDelete
+      self.onToggleAutoSticky = onToggleAutoSticky
     }
 
     @objc func pickAppIcon() { onPickAppIcon?() }
@@ -106,6 +128,10 @@ enum ConfigEditorUI {
     @objc func clearIcon() { onClearIcon?() }
     @objc func duplicate() { onDuplicate() }
     @objc func delete() { onDelete() }
+    @objc func toggleAutoSticky(_ sender: NSMenuItem) {
+      let newState = sender.state != .on
+      onToggleAutoSticky?(newState)
+    }
   }
 }
 

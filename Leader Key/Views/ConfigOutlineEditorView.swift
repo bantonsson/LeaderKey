@@ -1293,10 +1293,18 @@ private class GroupCellView: NSTableCellView, NSWindowDelegate {
   }
 
   private func showMoreMenu(anchor: NSView?) {
+    guard let group = currentGroup() else { return }
     ConfigEditorUI.presentMoreMenu(
       anchor: anchor,
       onDuplicate: { self.onDuplicate?() },
-      onDelete: { self.onDelete?() }
+      onDelete: { self.onDelete?() },
+      autoStickyState: group.autoSticky,
+      onToggleAutoSticky: { [weak self] newState in
+        guard var g = self?.currentGroup() else { return }
+        g.autoSticky = newState
+        self?.onChange?(.group(g))
+        self?.updateButtons(for: g)
+      }
     )
   }
 }

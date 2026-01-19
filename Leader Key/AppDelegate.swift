@@ -135,11 +135,17 @@ class AppDelegate: NSObject, NSApplicationDelegate,
 
   func installEventMonitor() {
     // Install local event monitor to intercept modifier key combinations
-    eventMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+    eventMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .flagsChanged]) { [weak self] event in
       guard let self = self else { return event }
 
       // Only intercept when Leader Key window is key (actively receiving input)
       guard self.controller.window.isKeyWindow else { return event }
+
+      // Handle modifier flag changes for auto-sticky mode
+      if event.type == .flagsChanged {
+        self.controller.handleModifierFlagsChanged(event)
+        return event
+      }
 
       // Check if we should hijack this event
       if self.controller.shouldHijackEvent(event) {

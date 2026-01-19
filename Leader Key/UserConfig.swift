@@ -493,6 +493,7 @@ struct Group: Item, Codable, Equatable {
   var type: Type = .group
   var label: String?
   var iconPath: String?
+  var autoSticky: Bool?
   var actions: [ActionOrGroup]
 
   var displayName: String {
@@ -503,19 +504,20 @@ struct Group: Item, Codable, Equatable {
 
   static func == (lhs: Group, rhs: Group) -> Bool {
     return lhs.key == rhs.key && lhs.type == rhs.type && lhs.label == rhs.label
-      && lhs.iconPath == rhs.iconPath && lhs.actions == rhs.actions
+      && lhs.iconPath == rhs.iconPath && lhs.autoSticky == rhs.autoSticky && lhs.actions == rhs.actions
   }
-  private enum CodingKeys: String, CodingKey { case key, type, label, iconPath, actions }
+  private enum CodingKeys: String, CodingKey { case key, type, label, iconPath, autoSticky, actions }
 
   init(
     uiid: UUID = UUID(), key: String?, type: Type = .group, label: String? = nil,
-    iconPath: String? = nil, actions: [ActionOrGroup]
+    iconPath: String? = nil, autoSticky: Bool? = nil, actions: [ActionOrGroup]
   ) {
     self.uiid = uiid
     self.key = key
     self.type = type
     self.label = label
     self.iconPath = iconPath
+    self.autoSticky = autoSticky
     self.actions = actions
   }
 
@@ -526,6 +528,7 @@ struct Group: Item, Codable, Equatable {
     self.type = .group
     self.label = try c.decodeIfPresent(String.self, forKey: .label)
     self.iconPath = try c.decodeIfPresent(String.self, forKey: .iconPath)
+    self.autoSticky = try c.decodeIfPresent(Bool.self, forKey: .autoSticky)
     self.actions = try c.decode([ActionOrGroup].self, forKey: .actions)
   }
 
@@ -540,6 +543,7 @@ struct Group: Item, Codable, Equatable {
     try c.encode(actions, forKey: .actions)
     if let l = label, !l.isEmpty { try c.encode(l, forKey: .label) }
     try c.encodeIfPresent(iconPath, forKey: .iconPath)
+    try c.encodeIfPresent(autoSticky, forKey: .autoSticky)
   }
 }
 
@@ -555,7 +559,7 @@ enum ActionOrGroup: Codable, Equatable {
   }
 
   private enum CodingKeys: String, CodingKey {
-    case key, type, value, actions, label, iconPath
+    case key, type, value, actions, label, iconPath, autoSticky
   }
 
   var uiid: UUID {
@@ -575,7 +579,8 @@ enum ActionOrGroup: Codable, Equatable {
     switch type {
     case .group:
       let actions = try container.decode([ActionOrGroup].self, forKey: .actions)
-      self = .group(Group(key: key, label: label, iconPath: iconPath, actions: actions))
+      let autoSticky = try container.decodeIfPresent(Bool.self, forKey: .autoSticky)
+      self = .group(Group(key: key, label: label, iconPath: iconPath, autoSticky: autoSticky, actions: actions))
     default:
       let value = try container.decode(String.self, forKey: .value)
       self = .action(Action(key: key, type: type, label: label, value: value, iconPath: iconPath))
@@ -613,6 +618,7 @@ enum ActionOrGroup: Codable, Equatable {
         try container.encodeIfPresent(group.label, forKey: .label)
       }
       try container.encodeIfPresent(group.iconPath, forKey: .iconPath)
+      try container.encodeIfPresent(group.autoSticky, forKey: .autoSticky)
     }
   }
 }
